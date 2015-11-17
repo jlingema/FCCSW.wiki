@@ -117,6 +117,7 @@ for ( int i = 0; i < 1000; ++i) {
 ## General header rules
 ### Include Ordering
 Standard order for readability: Related header, C library, C++ library, other libraries, project headers, e.g. for class `Foo` in `Foo.cpp`:
+
 1. Related header: `#include "Package/Foo/Foo.h"` or `#include Foo.h`
 2. C-system files: `#include <sys/types.h>` 
 3. C++ system files: `#include <vector>`
