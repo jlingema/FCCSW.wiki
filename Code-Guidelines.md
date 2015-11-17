@@ -10,11 +10,12 @@ Give guidelines on naming conventions and how to structure code.
 General tips on how to write good code can be found in ... (add link)
 
 ## Naming conventions
-### Variables
+### General remarks
 Names should be as descriptive as possible.
 
-Do not worry about space; Worry about how understandable the code is. Avoid unclear abbriviations.
+Do not worry about space; Worry about how understandable the name is. Avoid unclear abbriviations.
 
+**Examples**:
 ```C++
 int trackParameter;  // no abbrivations
 int numErrors;       // num is unambigous
@@ -22,13 +23,13 @@ int n;               // meaningless
 ```
 
 
-#### Member variables
+#### Names of member variables
 Member variables should be prefixed with `m_` otherwise the same rules as above apply.
 
 This does not apply to (public) member variables of structs.
 
 #### Names of constants
-Constant variables should start with `k`
+Constant variables should start with `k`.
 
 #### Consideration:
 It might be clearer to the reader if variables are prefixed with a letter corresponding to its scope / type. This is not a strict rule, but consider to follow:
@@ -36,7 +37,7 @@ It might be clearer to the reader if variables are prefixed with a letter corres
 - variables with local scope can be prefixed with `l`
 
 ### Type names
-Types start with an upper case letter, capital letter for each new word. Generally they should be a noun and singular.
+Types start with an upper case letter, capital letter for each new word. Generally they should be a noun and singular. Consider using plural for collection names.
 
 This applies for all types: Classes, enums, typedefs, structs and type template parameters
 
@@ -44,9 +45,23 @@ This applies for all types: Classes, enums, typedefs, structs and type template 
 Functions (both member or non-member) start with lower case and capital letter for each new word.
 
 #### Member functions
-Getter functions do not start with get. Instead the to be gotten variable name (omitting the `m_`) is used with lower case for the first word.
+As noted above, member functions follow the same naming convention as non-member functions. 
 
-Setter functions start with `set` and continue with the variable name (omitting the `m_`).
+Additionally, getter functions do *not* start with get. Instead, the related variable name (omitting the `m_`) is used with lower case for the first word.
+
+Setter functions start with `set` and continue with the related variable name (omitting the `m_`).
+
+**Example**
+```C++
+class Foo {
+    public:
+        // ctor + dtor should be here
+        int bar() const { return m_bar; }
+        void setBar(int bar) { m_bar = bar; }
+    private:
+        int m_bar;
+};
+```
 
 ### Namespace names
 Namespaces are all lower case.
@@ -55,7 +70,7 @@ Namespaces are all lower case.
 Enumerators should follow the same rules as constants (start with k):
 ```C++
 enum ErrorCode {
-  kAllClear, kError, kFileNotFound
+  kSuccess, kFileNotFound, kError
 };
 ```
 
@@ -63,9 +78,9 @@ enum ErrorCode {
 
 ## Class declaration
 ### Declaration order
-`public` before `protected` before `private`; methods before data members. Omit empty sections.
+Follow this order: `public` before `protected` before `private`; methods before data members. Omit empty sections.
 
-Within each section follow this order:
+More specifically, within each section follow this order:
 - Typedef + Enums
 - Constants (static const data members)
 - Constructors
@@ -73,6 +88,7 @@ Within each section follow this order:
 - Methods
 - Data members
 
+### Inline functions
 Only trivial implementations should be inlined in the class definition. Consider additional `.impl` files for performance critical `inline` functions that are longer than one line.
 
 ***
@@ -96,8 +112,11 @@ When an additional "implementation header file" is needed (e.g. in order to not 
 ***
 
 ## Scope
-Place variables in the narrowest scope possible and initialize variables where you declare them.
+Place variables / objects in the narrowest scope possible and initialize variables where you declare them.
+
+**Examples***
 `vector<int> v = {1, 2};` and `int i = f();`
+
 Variables needed for loops should be declared within the statements to confine to scope:
 ```C++
 for ( int i = 0; i < 1000; ++i) {
@@ -138,6 +157,8 @@ Indentations should be done with spaces. To follow PEP-8 recommendations and kee
 
 Indent by scope with the exception of namespaces:
 
+
+**Example**:
 ```C++
 namespace foo {
 class Foo {
@@ -152,22 +173,29 @@ class Foo {
 
 ### Curly braces
 Opening curly braces should be placed in the same line; Closing curly braces should be in a new line.
+
+**Examples**:
 ```C++
 class Foo() {
     // my class definition
 };
+```
 
+```C++
 if (condition) {
     // doSomething
-}`
+}
+```
 
+```C++
 if (condition) {
     // doSomething
 } else {
     // doSomethingElse
 }
+```
 
-
+```C++
 for (int a = 10; a < 20; ++a) {
     // doSomethingRepeatedly
 }
@@ -178,4 +206,4 @@ Comments should be abundant and non-trivial.
 
 Both `/* */` and `//` style comments are OK. Inline comments should be short, prefer to comment before the relevant code block.
 
-Keep in mind doxygen pages are created and read through the how-to for doxygen comments.
+Keep in mind doxygen pages are created and read through the [how-to for doxygen comments](http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html).
