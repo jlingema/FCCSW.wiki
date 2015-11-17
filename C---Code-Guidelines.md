@@ -1,4 +1,4 @@
-# FCCSW Code Guidelines
+# FCCSW Guidelines for C++ Code Style
 
 Clashing coding styles are avoided by broadly following the [LHCb](https://twiki.cern.ch/twiki/bin/view/LHCb/LHCbCodingGuidelines) / Gaudi style guides.
 
@@ -13,6 +13,29 @@ General tips on how to write good code can be found in ... (add link)
 * [Naming Conventions](#naming-conventions)
    * [Variable Names](#variable-names)
       * [Names of Member Variables](#names-of-member-variables)
+      * [Names of Constants](#names-of-constants)
+      * [Additional Considerations](#additional-considerations)
+   * [Type Names](#type-names)
+   * [Function Names](#function-names)
+      * [Member Functions](#member-function)
+   * [Namespace Names](#namespace-names)
+   * [Enumerator Names](#enumerator-names)
+* [Class Declaration](#class-declaration) 
+   * [Declaration Order](#declaration-order)
+   * [Inline Functions](#inline-functions)
+* [Function Declaration](#function-declaration)
+   * [Parameter Order](#parameter-order)
+* [Code Structure](#code-structure)
+   * [Folder Structure of a Package](#folder-structure-of-a-package)
+   * [File Names](#file-names)
+* [General Header Rules](#general-header-rules)
+   * [Include Ordering](#include-ordering)
+   * [Forward Declaration](#forward-declaration)
+   * [One Class per Header](#one-class-per-header)
+* [Code Formatting](#code-formatting)
+   * [Indentation](#indentation)
+   * [Curly Braces](#curly-braces)
+   * [Comments](#comments)
 
 ## Naming Conventions
 ### Variable Names
@@ -33,23 +56,23 @@ Member variables should be prefixed with `m_` otherwise the same rules as above 
 
 This does not apply to (public) member variables of structs.
 
-#### Names of constants
+#### Names of Constants
 Constant variables should start with `k`.
 
-#### Consideration:
+#### Additional Considerations
 It might be clearer to the reader if variables are prefixed with a letter corresponding to its scope / type. This is not a strict rule, but consider to follow:
 - Function arguments can be prefixed with `a`
 - variables with local scope can be prefixed with `l`
 
-### Type names
+### Type Names
 Types start with an upper case letter, capital letter for each new word. Generally they should be a noun and singular. Consider using plural for collection names.
 
 This applies for all types: Classes, enums, typedefs, structs and type template parameters
 
-### Function names
+### Function Names
 Functions (both member or non-member) start with lower case and capital letter for each new word.
 
-#### Member functions
+#### Member Functions
 As noted above, member functions follow the same naming convention as non-member functions. 
 
 Additionally, getter functions do *not* start with get. Instead, the related variable name (omitting the `m_`) is used with lower case for the first word.
@@ -81,8 +104,8 @@ enum ErrorCode {
 
 ***
 
-## Class declaration
-### Declaration order
+## Class Declaration
+### Declaration Order
 Follow this order: `public` before `protected` before `private`; methods before data members. Omit empty sections.
 
 More specifically, within each section follow this order:
@@ -93,23 +116,23 @@ More specifically, within each section follow this order:
 - Methods
 - Data members
 
-### Inline functions
+### Inline Functions
 Only trivial implementations should be inlined in the class definition. Consider additional `.impl` files for performance critical `inline` functions that are longer than one line.
 
 ***
 
-## Function declaration
-### Parameter ordering:
+## Function Declaration
+### Parameter Order
 Parameter order is: Inputs, then outputs (if any).
 
 Inputs should generally be const references or values. Outputs should be references.
 
 ***
-## Code structuring
-### Folder structure
+## Code Structuring
+### Folder Structure of a Package
 A 
 
-### File names
+### File Names
 Header files end with `.h`, source files end with `.cpp`, standalone executable implementations end with `.cxx`.
 
 When an additional "implementation header file" is needed (e.g. in order to not clutter the header file of a templated class) an additional file `.impl` can be included in the header file. 
@@ -138,7 +161,7 @@ for ( int i = 0; i < 1000; ++i) {
 
 ***
 
-## General header rules
+## General Header Rules
 ### Include Ordering
 Standard order for readability: Related header, C library, C++ library, other libraries, project headers, e.g. for class `Foo` in `Foo.cpp`:
 
@@ -148,10 +171,10 @@ Standard order for readability: Related header, C library, C++ library, other li
 4. Other libraries: `#include "boost/ptree.h"
 5. Other project headers: `#include "Package/Foo/Bar.h"`
 
-### Forward declaration:
+### Forward Declaration
 Prefer forward declaration over including the corresponding header-files.
 
-### One class per header
+### One Class per Header
 Each header file should only contain the declaration of one class.
 
 ***
@@ -206,7 +229,7 @@ for (int a = 10; a < 20; ++a) {
 }
 ```
 
-### Commenting
+### Comments
 Comments should be abundant and non-trivial. 
 
 Both `/* */` and `//` style comments are OK. Inline comments should be short, prefer to comment before the relevant code block.
