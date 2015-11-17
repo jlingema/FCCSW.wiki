@@ -9,8 +9,13 @@ Give guidelines on naming conventions and how to structure code.
 
 General tips on how to write good code can be found in ... (add link)
 
-## Naming conventions
-### Variable names
+## Contents
+* [Naming Conventions](#naming-conventions)
+   * [Variable Names](#variable-names)
+      * [Names of Member Variables](#names-of-member-variables)
+
+## Naming Conventions
+### Variable Names
 Names should be as descriptive as possible.
 
 Do not worry about space; Worry about how understandable the name is. Avoid unclear abbriviations.
@@ -23,7 +28,7 @@ int numErrors;       // num is unambigous
 int n;               // meaningless
 ```
 
-#### Names of member variables
+#### Names of Member Variables
 Member variables should be prefixed with `m_` otherwise the same rules as above apply.
 
 This does not apply to (public) member variables of structs.
