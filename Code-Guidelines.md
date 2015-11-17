@@ -19,6 +19,7 @@ Do not worry about space; Worry about how understandable the name is. Avoid uncl
 ```C++
 int trackParameter;  // no abbrivations
 int numErrors;       // num is unambigous
+// Do not:
 int n;               // meaningless
 ```
 
