@@ -10,7 +10,7 @@ Give guidelines on naming conventions and how to structure code.
 General tips on how to write good code can be found in ... (add link)
 
 ## Naming conventions
-### General remarks
+### Variable names
 Names should be as descriptive as possible.
 
 Do not worry about space; Worry about how understandable the name is. Avoid unclear abbriviations.
@@ -21,7 +21,6 @@ int trackParameter;  // no abbrivations
 int numErrors;       // num is unambigous
 int n;               // meaningless
 ```
-
 
 #### Names of member variables
 Member variables should be prefixed with `m_` otherwise the same rules as above apply.
