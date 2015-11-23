@@ -82,12 +82,12 @@ Setter functions start with `set` and continue with the related variable name (o
 **Example**
 ```C++
 class Foo {
-    public:
-        // ctor + dtor should be here
-        int bar() const { return m_bar; }
-        void setBar(int bar) { m_bar = bar; }
-    private:
-        int m_bar;
+  public:
+    // ctor + dtor should be here
+    int bar() const { return m_bar; }
+    void setBar(int bar) { m_bar = bar; }
+  private:
+    int m_bar;
 };
 ```
 
@@ -166,6 +166,23 @@ for ( int i = 0; i < 1000; ++i) {
 ***
 
 ## General Header Rules
+### Include Guard
+Avoid multiple includes with include guards.
+
+A guard should follow the naming convention of `PACKAGE_FILE_H` where `PACKAGE` is the package name and `FILE` is the file name (without `.h`). Both written in all capital letters. The corresponding if is closed at the end of the header file and has a trailing comment with the name of the constant.
+
+***Example***
+
+In file `BarPackage/BarPackage/Foo.h`:
+```C++
+#ifndef BARPACKAGE_FOO_H
+#define BARPACKAGE_FOO_H
+// header body
+#endif /* BARPACKAGE_FOO_H */
+```
+
+
+
 ### Include Ordering
 Standard order for readability: Related header, C library, C++ library, other libraries, project headers, e.g. for class `Foo` in `Foo.cpp`:
 
@@ -177,6 +194,21 @@ Standard order for readability: Related header, C library, C++ library, other li
 
 ### Forward Declaration
 Prefer forward declaration over including the corresponding header-files.
+
+```C++
+// Forward declaration of class in the same namespace:
+class Foo;
+// Forward declaration of class Foo in namespace foo:
+namespace foo {
+class Bar;
+}
+// Forward declaration of nested namespaces:
+namespace foo {
+namespace bar {
+class FooBar;
+}
+}
+```
 
 ### One Class per Header
 Each header file should only contain the declaration of one class.
@@ -194,11 +226,11 @@ Indent by scope with the exception of namespaces:
 ```C++
 namespace foo {
 class Foo {
-   public:
-       Foo();
-       ~Foo();
-   private:
-       int m_foo;
+  public:
+    Foo();
+    ~Foo();
+  private:
+    int m_foo;
 };
 }
 ```
@@ -209,27 +241,27 @@ Opening curly braces should be placed in the same line; Closing curly braces sho
 **Examples**:
 ```C++
 class Foo() {
-    // my class definition
+  // my class definition
 };
 ```
 
 ```C++
 if (condition) {
-    // doSomething
+  // doSomething
 }
 ```
 
 ```C++
 if (condition) {
-    // doSomething
+  // doSomething
 } else {
-    // doSomethingElse
+  // doSomethingElse
 }
 ```
 
 ```C++
 for (int a = 10; a < 20; ++a) {
-    // doSomethingRepeatedly
+  // doSomethingRepeatedly
 }
 ```
 
