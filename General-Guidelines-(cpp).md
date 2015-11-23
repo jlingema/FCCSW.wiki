@@ -76,14 +76,26 @@ Getter functions of non-POD members should return const references. This way you
 class Foo {
   public:
     // Omitting ctor and dtor
+
     // The getter does not change the state of Foo
-    const Vector3& position() const {return m_position;}
+    const Vector3& position() const {
+      return m_position;
+    }
+
     // This function does not change the state or the argument
-    const Vector3& offset(const Vector3& otherPosition) const {return m_position - otherPosition;}
+    const Vector3& offset(const Vector3& otherPosition) const {
+      return m_position - otherPosition;
+    }
+
     // This set-function does change the state of Foo
-    void setPosition(Vector3& newPosition) {m_position = newPosition;}
+    void setPosition(Vector3& newPosition) {
+      m_position = newPosition;
+    }
+
     // This function does change the argument but not Foo
-    void addPositionTo(Vector3& otherPosition) const {otherPosition += m_position;}
+    void addPositionTo(Vector3& otherPosition) const {
+      otherPosition += m_position;
+    }
   private:
    Vector3 m_position;
 };
