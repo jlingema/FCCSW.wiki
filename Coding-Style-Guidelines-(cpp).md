@@ -130,7 +130,7 @@ Inputs should generally be const references or values. Outputs should be referen
 ***
 ## Code Structuring
 ### Folder Structure of a Package
-A 
+t.b.d. 
 
 ### File Names
 Header files end with `.h`, source files end with `.cpp`, standalone executable implementations end with `.cxx`.
@@ -142,8 +142,12 @@ When an additional "implementation header file" is needed (e.g. in order to not 
 ## Scope
 Place variables / objects in the narrowest scope possible and initialize variables where you declare them.
 
-**Examples***
-`vector<int> v = {1, 2};` and `int i = f();`
+**Examples**
+
+```C++
+vector<int> v = {1, 2};`
+int i = f();
+```
 
 Variables needed for loops should be declared within the statements to confine to scope:
 ```C++
