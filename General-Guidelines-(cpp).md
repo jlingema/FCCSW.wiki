@@ -50,7 +50,7 @@ Raw C++ pointers should be avoided. Only use them when you are certain that you 
 
 Pass by const reference instead of const pointer.
 
-*If you *really* need to* initialise a pointer without instantiating the corresponding object, use `nullptr`. Avoid `nullptr`s wherever possible.
+_If you **really** need to_ initialise a pointer without instantiating the corresponding object, use `nullptr`. Avoid `nullptr`s wherever possible.
 
 ## Constness
 Functions without side-effects are preferable and should be marked as such. Declare member-functions that do not change the state of the object as const.
@@ -63,7 +63,7 @@ Where the type of an object can be inferred by the compiler, `auto` can be used.
 
 It can be useful to decouple from specific implementations of data-structures.
 
-***Examples***
+**Examples**
 ```C++
 auto vectorIterator = myVector.begin();
 auto trackCollection = getTracks();
