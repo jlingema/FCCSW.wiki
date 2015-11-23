@@ -23,6 +23,7 @@ Place variables / objects in the narrowest scope possible and initialise variabl
 For class members use the member initialiser list instead of constructor-body to initialise.
 
 **Examples**
+
 Initialise where you declare:
 ```C++
 vector<int> v = {1, 2}; // C++11
@@ -38,14 +39,14 @@ Foo::Foo(int bar, int foo) :
 
 Variables needed for loops should be declared within the statements to confine to scope:
 ```C++
-for ( int i = 0; i < 1000; ++i) {
+for (int i = 0; i < 1000; ++i) {
   doSomething(i);
 }
 ```
 Caveat: Objects needed in the loop should not be created on each iteration:
 ```C++
 Foo f();
-for ( int i = 0; i < 1000; ++i) {
+for (int i = 0; i < 1000; ++i) {
   f.doSomething(i);
 }
 ```
@@ -113,8 +114,12 @@ class Foo {
 ### Statelessness
 Write stateless functions and classes wherever possible.
 
+_currently a stub_
+
 ### Re-entrancy
 If a function cannot be stateless, the state should be local.
+
+_currently a stub_
 
 ## Useful C++11 Syntax
 ### Auto
