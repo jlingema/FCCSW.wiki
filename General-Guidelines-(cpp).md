@@ -88,7 +88,7 @@ Functions without side-effects are preferable and should be marked as such. Decl
 
 If your function is only "an observer" of an argument, make it explicit. This way you get compiler errors when a function unexpectedly does change the object's state (if the above rule is followed).
 
-Getter functions should return const values or references. **Note** When returning a reference and you cannot guarantee the object's validity after the function call, you risk a dangling reference. 
+Getter functions should return const values or references. _Note_ that when returning a reference and you cannot guarantee the object's validity after the function call, you risk a dangling reference. 
 
 **Example**
 ```C++
