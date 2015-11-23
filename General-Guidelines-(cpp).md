@@ -12,8 +12,9 @@ Some common sense guidelines on how to write code that is easier to maintain. Pl
 - [Pointers and References](#poiners-and-references)
 - [Constness](#constness)
 - [Best Practices in Parallelism](#best-practices-in-parallelism)
-- [Useful C++11/14 Features](#useful-c++11-features)
+- [Useful C++11/14 Features](#auto)
 - [Other Things to Avoid](#other-things-to-avoid)
+- [Further Reading](#further-reading)
 
 ## Repository Rules
 As mentioned in the README, the contributions to the code are reviewed in pull-requests. 
