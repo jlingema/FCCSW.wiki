@@ -40,19 +40,54 @@ for ( int i = 0; i < 1000; ++i) {
   f.doSomething(i);
 }
 ```
+## Namespaces
+All entities are contained in a namespace.
+
+### Non-member functions:
+If non-member functions are associated to a specific class they belong in the same namespace as the class.
+
+Non-member functions that are not associated to specific classes are grouped in namespaces by functionality.
 
 ## Pointers and References
-The code should not contain `new` outside of braces.
+The code should not contain `new` outside of braces. Avoid raw-pointers where possible.
 
 Raw C++ pointers should be avoided. Only use them when you are certain that you have to. Consider using `std::unique_ptr`, `std::shared_ptr` and references instead.
 
 Pass by const reference instead of const pointer.
 
-_If you **really** need to_ initialise a pointer without instantiating the corresponding object, use `nullptr`. Avoid `nullptr`s wherever possible.
+### When Pointers
+Special cases may arise where pointers are needed (e.g. interface to external packages). In that case **document!** Please document _why_ you use a pointer, _who_ is responsible for the pointer's deletion, _when_ the pointer is deleted.
+
+_If you **really** need to_ declare a pointer without instantiating the corresponding object, use `nullptr`. Avoid null-pointers wherever possible.
 
 ## Constness
-Functions without side-effects are preferable and should be marked as such. Declare member-functions that do not change the state of the object as const.
+Use `const` wherever you can.
 
+If `const` is used correctly, the compiler helps to identify potential problems.
+
+Functions without side-effects are preferable and should be marked as such. Declare member-functions that do not change the state of the object as `const`.
+
+If your function is only "an observer" of an argument, make it explicit. This way you get compiler errors when a function unexpectedly does change the object's state (if the above rule is followed).
+
+Getter functions of non-POD members should return const references. This way you avoid accidentally changing the object's state.
+
+**Example**
+```C++
+class Foo {
+  public:
+    // Omitting ctor and dtor
+    // The getter does not change the state of Foo
+    const Vector3& position() const {return m_position;}
+    // This function does not change the state or the argument
+    const Vector3& offset(const Vector3& otherPosition) const {return m_position - otherPosition;}
+    // This set-function does change the state of Foo
+    void setPosition(Vector3& newPosition) {m_position = newPosition;}
+    // This function does change the argument but not Foo
+    void addPositionTo(Vector3& otherPosition) const {otherPosition += m_position;}
+  private:
+   Vector3 m_position;
+};
+```
 ## Best Practices in Parallelism
 ### Statelessness
 Write stateless functions and classes wherever possible.
@@ -92,6 +127,21 @@ for (auto it = myVec.begin(); it != myVec.end(); ++it) {
 ```
 
 ### Const-Expressions
+Use `constexpr` if an expression can be calculated at compile time.
+
+Const expressions are evaluated at compile time (i.e. no computation during run time). You can declare functions, variables and even constructors as `constexpr`.
+
+**Example**
+TBD Need to think of something better.
+```C++
+constexpr int addTwo(int arg) {
+  return arg+2;
+}
+
+constexpr int a(4);
+int b = addTwo(a);
+int c = addTwo(b);
+```
 
 ### Move semantics
 A destructive(!) variant of copy which can optimise performance.
@@ -104,9 +154,6 @@ Example use case: Storing objects instead of pointers in `std::vector` can be ma
 ```C++ 
 Foo(Foo&& other);
 ```
-
-## Know the STL
-
 
 ## Avoid C syntax
 While most C-code compiles as C++, it is strongly discouraged.
