@@ -17,14 +17,23 @@ Code that is committed and pushed to the master branch has to compile without wa
 ### Code in topic / development branches:
 Code pushed in dedicated topic branches that are used by a sub-group has to compile.
 
-## Scope
-Place variables / objects in the narrowest scope possible and initialize variables where you declare them.
+## Scope and Initialisation
+Place variables / objects in the narrowest scope possible and initialise variables where you declare them.
+
+For class members use the member initialiser list instead of constructor-body to initialise.
 
 **Examples**
-
+Initialise where you declare:
 ```C++
-vector<int> v = {1, 2};`
+vector<int> v = {1, 2}; // C++11
 int i = f();
+```
+Member initialiser list:
+```C++
+class Foo {
+  public:
+    Foo(int bar) : m_bar(bar) {}
+};
 ```
 
 Variables needed for loops should be declared within the statements to confine to scope:
@@ -126,7 +135,7 @@ In combination with `auto`, iterators are even easier to use in C++ and should b
 
 **Examples**
 ```C++
-std::vector<int> myVec{1, 2, 3, 4, 5};
+std::vector<int> myVec = {1, 2, 3, 4, 5};
 // Iterate over all contents
 for (const auto& cntr : myVec) {
   std::cout << cntr << std::endl;
