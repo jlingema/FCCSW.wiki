@@ -6,7 +6,14 @@ The first sentences of each section is an executive summary of the section.
 Some common sense guidelines on how to write code that is easier to maintain. Please keep in mind that such a document can never be complete but only a starting point.
 
 ## Contents
-t.b.d.
+- [Repository Rules](#repository-rules)
+- [Scope and Initialisation](#scope-and-initialisation)
+- [Namespaces](#namespaces)
+- [Pointers and References](#poiners-and-references)
+- [Constness](#constness)
+- [Best Practices in Parallelism](#best-practices-in-parallelism)
+- [Useful C++11/14 Features](#useful-c++11-features)
+- [Other Things to Avoid](#other-things-to-avoid)
 
 ## Repository Rules
 As mentioned in the README, the contributions to the code are reviewed in pull-requests. 
@@ -53,7 +60,7 @@ for (int i = 0; i < 1000; ++i) {
 ## Namespaces
 All entities are contained in a namespace.
 
-### Non-member functions:
+### Non-member Functions and Namespaces
 If non-member functions are associated to a specific class they belong in the same namespace as the class.
 
 Non-member functions that are not associated to specific classes are grouped in namespaces by functionality.
@@ -64,6 +71,8 @@ The code should not contain `new` outside of braces. Avoid raw-pointers where po
 Raw C++ pointers should be avoided. Only use them when you are certain that you have to. Consider using `std::unique_ptr`, `std::shared_ptr` and references instead.
 
 Pass by const reference instead of const pointer.
+
+Avoid dangling handles (references or pointers) by avoiding to return references or pointers.
 
 ### When Pointers
 Special cases may arise where pointers are needed (e.g. interface to external packages). In that case **document!** Please document _why_ you use a pointer, _who_ is responsible for the pointer's deletion, _when_ the pointer is deleted.
@@ -79,7 +88,7 @@ Functions without side-effects are preferable and should be marked as such. Decl
 
 If your function is only "an observer" of an argument, make it explicit. This way you get compiler errors when a function unexpectedly does change the object's state (if the above rule is followed).
 
-Getter functions of non-POD members should return const references. This way you avoid accidentally changing the object's state.
+Getter functions should return const values or references. **Note** When returning a reference and you cannot guarantee the object's validity after the function call, you risk a dangling reference. 
 
 **Example**
 ```C++
@@ -88,17 +97,17 @@ class Foo {
     // Omitting ctor and dtor
 
     // The getter does not change the state of Foo
-    const Vector3& position() const {
+    const Vector3 position() const {
       return m_position;
     }
 
-    // This function does not change the state or the argument
-    const Vector3& offset(const Vector3& otherPosition) const {
+    // This function does not change the state of Foo or the argument
+    const Vector3 offset(const Vector3& otherPosition) const {
       return m_position - otherPosition;
     }
 
-    // This set-function does change the state of Foo
-    void setPosition(Vector3& newPosition) {
+    // This set-function does change the state of Foo not of the argument
+    void setPosition(const Vector3& newPosition) {
       m_position = newPosition;
     }
 
@@ -121,7 +130,7 @@ If a function cannot be stateless, the state should be local.
 
 _currently a stub_
 
-## Useful C++11 Syntax
+## Useful C++11 Features
 ### Auto
 Where the type of an object can be inferred by the compiler, `auto` can be used.
 
@@ -158,6 +167,7 @@ Use `constexpr` if an expression can be calculated at compile time.
 Const expressions are evaluated at compile time (i.e. no computation during run time). You can declare functions, variables and even constructors as `constexpr`.
 
 **Example**
+
 TBD Need to think of something better.
 ```C++
 constexpr int addTwo(int arg) {
@@ -181,7 +191,11 @@ Example use case: Storing objects instead of pointers in `std::vector` can be ma
 Foo(Foo&& other);
 ```
 
-## Avoid C syntax
+## Other Things to Avoid
+- Singletons
+- Global variables, anything in the global namespace
+- non-const static functions and members
+### Avoid C syntax
 While most C-code compiles as C++, it is strongly discouraged.
 
 An incomplete list:
@@ -190,7 +204,8 @@ An incomplete list:
 - Forget about `malloc`, etc.
 - Prefer C++ style casts: `static_cast<int>(variable);` instead of `(int) variable`
 
-## Other Things to Avoid
-- Singletons
-- Global variables, anything in the global namespace
-- non-const static functions and members
+
+## Further Reading
+There are many good books and open material about best practices in C++. An incomplete list:
+- Scott Meyers, _Effective C++_ and _More Effective C++_
+- to be extended...
