@@ -29,6 +29,7 @@ General tips on how to write good code can be found in ... (add link)
    * [Folder Structure of a Package](#folder-structure-of-a-package)
    * [File Names](#file-names)
 * [General Header Rules](#general-header-rules)
+   * [Include Guard](#include-guard)
    * [Include Ordering](#include-ordering)
    * [Forward Declaration](#forward-declaration)
    * [One Class per Header](#one-class-per-header)
@@ -95,9 +96,11 @@ class Foo {
 Namespaces are all lower case.
 
 ### Enumerator names
-Enumerators should follow the same rules as constants (start with k):
+Enumerators should follow the same rules as constants (start with k).
+
+**Example**
 ```C++
-enum ErrorCode {
+enum class ErrorCode { 
   kSuccess, kFileNotFound, kError
 };
 ```
@@ -117,15 +120,19 @@ More specifically, within each section follow this order:
 - Data members
 
 ### Inline Functions
-Only trivial implementations should be inlined in the class definition. Consider additional `.impl` files for performance critical `inline` functions that are longer than one line.
+Only trivial implementations should be inlined in the class definition. 
+
+Consider additional `.impl` files for performance critical `inline` functions that are longer than one line or templated functions.
+
+*Note*: Functions should only be inlined if they are proven to help the compiler to optimise the code.
 
 ***
 
 ## Function Declaration
 ### Parameter Order
-Parameter order is: Inputs, then outputs (if any).
+Parameter order is: constant inputs, editable inputs and then outputs (if any).
 
-Inputs should generally be const references or values. Outputs should be references.
+Inputs should generally be const references or values. Inputs that can be changed are references. Outputs are pointers.
 
 ***
 ## Code Structuring
@@ -171,7 +178,7 @@ Avoid multiple includes with include guards.
 
 A guard should follow the naming convention of `PACKAGE_FILE_H` where `PACKAGE` is the package name and `FILE` is the file name (without `.h`). Both written in all capital letters. The corresponding if is closed at the end of the header file and has a trailing comment with the name of the constant.
 
-***Example***
+**Example**
 
 In file `BarPackage/BarPackage/Foo.h`:
 ```C++
@@ -180,8 +187,6 @@ In file `BarPackage/BarPackage/Foo.h`:
 // header body
 #endif /* BARPACKAGE_FOO_H */
 ```
-
-
 
 ### Include Ordering
 Standard order for readability: Related header, C library, C++ library, other libraries, project headers, e.g. for class `Foo` in `Foo.cpp`:
@@ -195,14 +200,15 @@ Standard order for readability: Related header, C library, C++ library, other li
 ### Forward Declaration
 Prefer forward declaration over including the corresponding header-files.
 
+**Examples**
 ```C++
 // Forward declaration of class in the same namespace:
 class Foo;
-// Forward declaration of class Foo in namespace foo:
+// Forward declaration of a class in another namespace:
 namespace foo {
 class Bar;
 }
-// Forward declaration of nested namespaces:
+// Forward declaration of a class in nested namespaces:
 namespace foo {
 namespace bar {
 class FooBar;
