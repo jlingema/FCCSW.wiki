@@ -108,6 +108,7 @@ enum class ErrorCode {
 ***
 
 ## Class Declaration
+All entities should be contained in a namespace.
 ### Declaration Order
 Follow this order: `public` before `protected` before `private`; methods before data members. Omit empty sections.
 
@@ -129,6 +130,7 @@ Consider additional `.impl` files for performance critical `inline` functions th
 ***
 
 ## Function Declaration
+All entities should be contained in a namespace.
 ### Parameter Order
 Parameter order is: constant inputs, editable inputs and then outputs (if any).
 
@@ -143,32 +145,6 @@ t.b.d.
 Header files end with `.h`, source files end with `.cpp`, standalone executable implementations end with `.cxx`.
 
 When an additional "implementation header file" is needed (e.g. in order to not clutter the header file of a templated class) an additional file `.impl` can be included in the header file. 
-
-***
-
-## Scope
-Place variables / objects in the narrowest scope possible and initialize variables where you declare them.
-
-**Examples**
-
-```C++
-vector<int> v = {1, 2};`
-int i = f();
-```
-
-Variables needed for loops should be declared within the statements to confine to scope:
-```C++
-for ( int i = 0; i < 1000; ++i) {
-  doSomething(i);
-}
-```
-Caveat: Objects needed in the loop should not be created on each iteration:
-```C++
-Foo f();
-for ( int i = 0; i < 1000; ++i) {
-  f.doSomething(i);
-}
-```
 
 ***
 
