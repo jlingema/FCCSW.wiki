@@ -30,10 +30,10 @@ int i = f();
 ```
 Member initialiser list:
 ```C++
-class Foo {
-  public:
-    Foo(int bar) : m_bar(bar) {}
-};
+Foo::Foo(int bar, int foo) : 
+  m_bar(bar),
+  m_foo(foo) {
+}
 ```
 
 Variables needed for loops should be declared within the statements to confine to scope:
