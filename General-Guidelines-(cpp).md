@@ -60,10 +60,15 @@ for (int i = 0; i < 1000; ++i) {
 ## Namespaces
 All entities are contained in a namespace.
 
+### Non-member Functions and Namespaces
+If non-member functions are associated to a specific class they belong in the same namespace as the class.
+
+Non-member functions that are not associated to specific classes are grouped in namespaces by functionality.
+
 ### Using Namespace
 Never write `using namespace mynamespace;`. 
 
-If the statement is used in a header file, the statement holds in any code that includes that namespace. While the effect may be less detrimental in implementation files, consider that it hides information from future maintainers. 
+If the statement is used in a header file, the statement holds in any code that includes that header file. While the effect may be less detrimental in implementation files, consider that it hides information from future maintainers. 
 
 Similar to python's importing rules, only use the statement for single entities from a namespace so it is clear where a function is defined and avoid name hiding:
 ```C++
@@ -75,11 +80,6 @@ void printSqrt(float value) {
   cout << sqrt(value) << endl;
 }
 ```
-
-### Non-member Functions and Namespaces
-If non-member functions are associated to a specific class they belong in the same namespace as the class.
-
-Non-member functions that are not associated to specific classes are grouped in namespaces by functionality.
 
 ## Pointers and References
 The code should not contain `new` outside of braces. Avoid raw-pointers where possible.
