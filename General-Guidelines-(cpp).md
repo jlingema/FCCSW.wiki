@@ -192,9 +192,10 @@ Foo(Foo&& other);
 ```
 
 ## Other Things to Avoid
-- Singletons
-- Global variables, anything in the global namespace
-- non-const static functions and members
+- Do not write singletons
+- Do not define global variables, any entity in the global namespace
+- Never have non-const static functions or member data
+
 ### Avoid C syntax
 While most C-code compiles as C++, it is strongly discouraged.
 
@@ -202,7 +203,7 @@ An incomplete list:
 - Use const-expressions instead of macros (see below for details)
 - Use enums or `static const` variables instead of constants
 - Forget about `malloc`, etc.
-- Prefer C++ style casts: `static_cast<int>(variable);` instead of `(int) variable`
+- Prefer C++ style casts: `static_cast<int>(variable)` instead of `(int) variable`
 
 
 ## Further Reading
