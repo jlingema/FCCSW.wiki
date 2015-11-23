@@ -5,8 +5,6 @@ The first sentences of each section is an executive summary of the section.
 ## Goal
 Some common sense guidelines on how to write code that is easier to maintain. Please keep in mind that such a document can never be complete but only a starting point.
 
-
-
 ## Contents
 t.b.d.
 
@@ -56,6 +54,11 @@ _If you **really** need to_ initialise a pointer without instantiating the corre
 Functions without side-effects are preferable and should be marked as such. Declare member-functions that do not change the state of the object as const.
 
 ## Best Practices in Parallelism
+### Statelessness
+Write stateless functions and classes wherever possible.
+
+### Re-entrancy
+If a function cannot be stateless, the state should be local.
 
 ## Useful C++11 Syntax
 ### Auto
@@ -90,9 +93,31 @@ for (auto it = myVec.begin(); it != myVec.end(); ++it) {
 
 ### Const-Expressions
 
+### Move semantics
+A destructive(!) variant of copy which can optimise performance.
+
+Sometimes it makes sense not to duplicate the data contained in an object but just to adjust pointers instead. This makes only sense in certain cases:
+- You want to swap objects
+- The object that is moved somewhere else cannot be used afterwards
+
+Example use case: Storing objects instead of pointers in `std::vector` can be made efficient when implementing the move constructor:
+```C++ 
+Foo(Foo&& other);
+```
+
+## Know the STL
 
 
-## Things that should be avoided
+## Avoid C syntax
+While most C-code compiles as C++, it is strongly discouraged.
+
+An incomplete list:
+- Use const-expressions instead of macros (see below for details)
+- Use enums or `static const` variables instead of constants
+- Forget about `malloc`, etc.
+- Prefer C++ style casts: `static_cast<int>(variable);` instead of `(int) variable`
+
+## Other Things to Avoid
 - Singletons
 - Global variables, anything in the global namespace
 - non-const static functions and members
