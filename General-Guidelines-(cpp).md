@@ -66,12 +66,12 @@ If non-member functions are associated to a specific class they belong in the sa
 
 Non-member functions that are not associated to specific classes are grouped in namespaces by functionality.
 
-### Using Namespace
-Never write `using namespace mynamespace;`. 
+### Avoid Using Namespace
+Never write `using namespace`. 
 
 If the statement is used in a header file, the statement holds in any code that includes that header file. While the effect may be less detrimental in implementation files, consider that it hides information from future maintainers. 
 
-Similar to python's importing rules, only use the statement for single entities from a namespace so it is clear where a function is defined and avoid name hiding:
+Similar to python's importing rules, only use the statement for single entities from a namespace so it is clear where it is defined and to avoid name hiding:
 ```C++
 using std::cout;
 using std::endl;
