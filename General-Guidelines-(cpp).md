@@ -7,6 +7,7 @@ Some common sense guidelines on how to write code that is easier to maintain. Pl
 
 ## Contents
 - [Repository Rules](#repository-rules)
+- [General Remarks](#general-remarks)
 - [Scope and Initialisation](#scope-and-initialisation)
 - [Namespaces](#namespaces)
 - [Pointers and References](#poiners-and-references)
@@ -24,6 +25,18 @@ Code that is committed and pushed to the master branch has to compile without wa
 
 ### Code in topic / development branches:
 Code pushed in dedicated topic branches that are used by a sub-group has to compile.
+
+## General Remarks
+- Try to write code that is easy to understand
+  - Avoid complicated inheritance diagrams
+  - If something can be written in one line instead of four does not mean it is better
+  - Avoid multiply branching code (nested `if` or loop constructs)
+- Document your code
+  - Document your interfaces (Doxygen compatible)
+  - If multiple known solutions exist, mention why you chose the one you did
+- Make things explicit
+  - Read about constness below
+  - Try to choose function names that already describe what it does
 
 ## Scope and Initialisation
 Place variables / objects in the narrowest scope possible and initialise variables where you declare them.
