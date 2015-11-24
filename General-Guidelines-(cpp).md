@@ -151,12 +151,16 @@ _currently a stub_
 ### Auto
 Where the type of an object can be inferred by the compiler, `auto` can be used.
 
-It can be useful to decouple from specific implementations of data-structures.
+It can be useful to decouple from specific implementations of data-structures. If constness is ambiguous, you can use `const auto`. Similarly you can make sure to get a reference with `const auto&`.
 
 **Examples**
 ```C++
+// An iterator:
 auto vectorIterator = myVector.begin();
-auto trackCollection = getTracks();
+// A const iterator:
+auto vectorConstIterator = myVector.cbegin();
+// A reference to the collection of tracks:
+auto& trackCollection = getTracks();
 ```
 
 ### For Loops
