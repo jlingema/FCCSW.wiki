@@ -12,6 +12,7 @@ Some common sense guidelines on how to write code that is easier to maintain. Pl
 - [Namespaces](#namespaces)
 - [Pointers and References](#poiners-and-references)
 - [Constness](#constness)
+- [Lifetime](#lifetime)
 - [Best Practices in Parallelism](#best-practices-in-parallelism)
 - [Useful C++11/14 Features](#auto)
 - [Other Things to Avoid](#other-things-to-avoid)
@@ -158,6 +159,18 @@ private:
  Vector3 m_position;
 };
 ```
+
+## Lifetime
+Always consider what the lifetime of an entity is and restrict it to the shortest period that makes sense.
+
+Sometimes it is not inherently clear what the lifetime of an object in memory is. While names only exist in the scope in which they are defined, the objects they refer to can exist longer:
+- Objects created with `new` live until they are `delete`d
+- The lifetime of static objects is from the time they are defined the first time until the program exits
+
+If objects exist longer than their name, the corresponding memory is "leaked" (i.e. practically, it becomes unusable). This directly translates into performance issues. Therefore
+- Use smart-pointers instead of raw pointers
+- Avoid static objects
+
 ## Best Practices in Parallelism
 ### Statelessness
 Write stateless functions and classes wherever possible.
