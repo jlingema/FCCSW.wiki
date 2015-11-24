@@ -54,7 +54,7 @@ For class members use the member initialiser list instead of constructor-body to
 
 Initialise where you declare:
 ```C++
-vector<int> v = {1, 2}; // C++11
+auto vec = std::vector<int>{1, 2}; // C++11
 int i = f();
 ```
 Member initialiser list:
