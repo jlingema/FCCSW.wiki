@@ -28,11 +28,18 @@ Code pushed in dedicated topic branches that are used by a sub-group has to comp
 
 ## General Remarks
 - Try to write code that is easy to understand
-  - Avoid complicated inheritance diagrams
+  - Use inheritance only where it is needed
+    - Avoid complicated inheritance diagrams
+    - Avoid multiple inheritance
+    - Avoid friend classes
+  - Use templates with care
+  - Consider whether aggregation or composition is needed
   - If something can be written in one line instead of four does not mean it is better
   - Avoid multiply branching code (nested `if` or loop constructs)
 - Document your code
   - Document your interfaces (Doxygen compatible)
+    - Make clear what are the inputs and what are the outputs
+  - Document the purpose of your class
   - If multiple known solutions exist, mention why you chose the one you did
 - Make things explicit
   - Read about constness below
@@ -73,6 +80,8 @@ for (int i = 0; i < 1000; ++i) {
 ```
 ## Namespaces
 All entities are contained in a namespace.
+
+_Warning_: Do not include header files within the namespace region but before!
 
 ### Non-member Functions and Namespaces
 If non-member functions are associated to a specific class they belong in the same namespace as the class.
