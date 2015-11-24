@@ -83,12 +83,12 @@ Setter functions start with `set` and continue with the related variable name (o
 **Example**
 ```C++
 class Foo {
-  public:
-    // ctor + dtor should be here
-    int bar() const { return m_bar; }
-    void setBar(int bar) { m_bar = bar; }
-  private:
-    int m_bar;
+public:
+  // ctor + dtor should be here
+  int bar() const { return m_bar; }
+  void setBar(int bar) { m_bar = bar; }
+private:
+  int m_bar;
 };
 ```
 
@@ -199,20 +199,19 @@ Each header file should only contain the declaration of one class.
 
 ## Code Formatting
 ### Indentation
-Indentations should be done with spaces. To follow PEP-8 recommendations and keep styles similar between python configs and C++ files use 4 spaces per indentation step.
+Indentations should be done with spaces, 2 spaces per indentation step.
 
-Indent by scope with the exception of namespaces:
-
+Indent by scope with the exception of namespaces and access modifiers (`public`, `private` and `protected`):
 
 **Example**:
 ```C++
 namespace foo {
 class Foo {
-  public:
-    Foo();
-    ~Foo();
-  private:
-    int m_foo;
+public:
+  Foo();
+  ~Foo();
+private:
+  int m_foo;
 };
 }
 ```
