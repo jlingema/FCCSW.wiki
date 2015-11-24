@@ -132,30 +132,30 @@ Getter functions should return const values or references. _Note_ that when retu
 **Example**
 ```C++
 class Foo {
-  public:
-    // Omitting ctor and dtor
+public:
+  // Omitting ctor and dtor
 
-    // The getter does not change the state of Foo
-    const Vector3 position() const {
-      return m_position;
-    }
+  // The getter does not change the state of Foo
+  const Vector3 position() const {
+    return m_position;
+  }
 
-    // This function does not change the state of Foo or the argument
-    const Vector3 offset(const Vector3& otherPosition) const {
-      return m_position - otherPosition;
-    }
+  // This function does not change the state of Foo or the argument
+  const Vector3 offset(const Vector3& otherPosition) const {
+    return m_position - otherPosition;
+  }
 
-    // This set-function does change the state of Foo not of the argument
-    void setPosition(const Vector3& newPosition) {
-      m_position = newPosition;
-    }
+  // This set-function does change the state of Foo not of the argument
+  void setPosition(const Vector3& newPosition) {
+    m_position = newPosition;
+  }
 
-    // This function does change the argument but not Foo
-    void addPositionTo(Vector3& otherPosition) const {
-      otherPosition += m_position;
-    }
-  private:
-   Vector3 m_position;
+  // This function does change the argument but not Foo
+  void addPositionTo(Vector3& otherPosition) const {
+    otherPosition += m_position;
+  }
+private:
+ Vector3 m_position;
 };
 ```
 ## Best Practices in Parallelism
