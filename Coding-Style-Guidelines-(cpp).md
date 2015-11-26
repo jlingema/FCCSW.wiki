@@ -144,8 +144,8 @@ The repository is (or will be) divided into main topics like Reconstruction, Sim
 Packages may again be split in packages, too much nesting should be avoided.
 
 The last child package should have the folder structure:
-- Package (main package folder)
-  - Package (contains all header files that are part of the package library)
+- PrePackage (main package folder, "Pre" according to topic)
+  - PrePackage (contains all header files that are part of the package library)
   - src
     - Lib (contains all implementation files that are part of the package library)
     - components (contains all implementation and header files not part of the package library)
