@@ -137,7 +137,7 @@ Parameter order is: constant inputs, editable inputs and then outputs (if any).
 Inputs should generally be const references or values. Inputs that can be changed are references. Outputs are pointers.
 
 ***
-## Code Structuring
+## Code Structure
 ### Folder Structure of a Package
 The repository is (or will be) divided into main topics like Reconstruction, Simulation, etc. The packages in these main topics will start with a three letter prefix indicating the topic they belong to, `Rec`, `Sim`, etc.
 
