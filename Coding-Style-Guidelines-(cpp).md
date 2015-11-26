@@ -2,7 +2,7 @@
 
 Clashing coding styles are avoided by broadly following the [LHCb](https://twiki.cern.ch/twiki/bin/view/LHCb/LHCbCodingGuidelines) / Gaudi style guides.
 
-One particular exception is that we removed the strict 80 characters per line requirement. However, please consider that too long lines reduce readability.
+One particular exception is that we extended the 80 characters per line requirement to 120 characters per line.
 
 ## Goal
 Give guidelines on naming conventions and how to structure code.
@@ -139,7 +139,20 @@ Inputs should generally be const references or values. Inputs that can be change
 ***
 ## Code Structuring
 ### Folder Structure of a Package
-t.b.d. 
+The repository is (or will be) divided into main topics like Reconstruction, Simulation, etc. The packages in these main topics will start with a three letter prefix indicating the topic they belong to, `Rec`, `Sim`, etc.
+
+Packages may again be split in packages, too much nesting should be avoided.
+
+The last child package should have the folder structure:
+- Package (main package folder)
+  - Package (contains all header files that are part of the package library)
+  - src
+    - Lib (contains all implementation files that are part of the package library)
+    - components (contains all implementation and header files not part of the package library)
+  - options (contains all configuration files)
+  - dict (contains files needed to build the lcg library)
+  - doc (contains readme files documenting this specific package)
+  - test (contains files used for unit-testing)
 
 ### File Names
 Header files end with `.h`, source files end with `.cpp`, standalone executable implementations end with `.cxx`.
@@ -201,7 +214,9 @@ Each header file should only contain the declaration of one class.
 ### Indentation
 Indentations should be done with spaces, 2 spaces per indentation step.
 
-Indent by scope with the exception of namespaces and access modifiers (`public`, `private` and `protected`):
+- Indent by scope with the exception of namespaces and access modifiers (`public`, `private` and `protected`).
+- Indent in case of line continuation.
+- Indent for member initialiser lists
 
 **Example**:
 ```C++
@@ -211,8 +226,17 @@ public:
   Foo();
   ~Foo();
 private:
+  int m_bar;
   int m_foo;
 };
+}
+```
+Member initialiser list:
+```C++
+Foo::Foo() :
+  m_bar(1),
+  m_foo(1) {
+  // ctor body
 }
 ```
 
