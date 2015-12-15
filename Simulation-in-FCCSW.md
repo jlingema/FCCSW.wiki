@@ -1,6 +1,6 @@
 **Note** this is based on PRs [#45](https://github.com/HEP-FCC/FCCSW/pull/46) and [#46](https://github.com/HEP-FCC/FCCSW/pull/46).
 
-A work in progress [simulation documentation](http://github.com/zaborowska/documentation/blob/master/Geant_in_FCCSW.md).
+A more detailed [simulation documentation](http://github.com/zaborowska/documentation/blob/master/Geant_in_FCCSW.md) (work in progress) and is valid for the current master.
 
 # With DD4hep description
 
@@ -24,4 +24,4 @@ Noteworthy are the GdmlDetector tool that currently points to an example impleme
 
 To make this work fully, the placeholder implementations in `Sim/SimG4Common/src/GdmlDetectorConstruction.cpp` have to be completed and sensitive detectors have to be constructed correctly.
 
-If the FCC EDM should be used for writing the results, we recommend to use the DD4hep Hit collections in the SDs for now.
+If the FCC EDM should be used for writing the results, we recommend to use the DD4hep Hit collections in the SDs for now (`DD4hep::Simulation::Geant4TrackerHit` or `DD4hep::Simulation::Geant4CalorimeterHit`). Then the conversion from `G4VHitsCollection` to EDM can be the same for both detector descriptions.
