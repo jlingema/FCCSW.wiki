@@ -1,5 +1,7 @@
 **Note** this is based on PRs [#45](https://github.com/HEP-FCC/FCCSW/pull/46) and [#46](https://github.com/HEP-FCC/FCCSW/pull/46).
 
+A work in progress [simulation documentation](http://github.com/zaborowska/documentation/blob/master/Geant_in_FCCSW.md).
+
 # With DD4hep description
 
 Running the full Geant4 simulation with a DD4hep description works out of the box:
