@@ -13,8 +13,6 @@ In geant_fullsim_hcal.py the HCal standalone implementation is used. This can be
 
 Running this example will result in a root-file containing an HCal energy deposit collection (position + truth energy for now) (+Tracker hits).
 
-## Running with particle gun
-
 # With GDML
 
 Similarly we have an example that uses a GDML description:
